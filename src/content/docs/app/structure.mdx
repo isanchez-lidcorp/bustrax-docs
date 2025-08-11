@@ -1,0 +1,99 @@
+---
+title: Estructura modular por perfil
+description: La app está dividida en módulos según el tipo de usuario
+---
+import { Aside } from '@astrojs/starlight/components';
+
+
+| Módulo | Rol asociado |	Funcionalidades principales |
+|--------|--------------|-----------------------------|
+| nanny |	Niñera / Acompañante | Registro de asistencia, paradas, pasajeros.|
+| driver | Conductor |	Registro de viajes, GPS, horarios, encuestas.|
+| coordinator	| Coordinador	Estadísticas, gestión de servicios y grupos. |
+| admin |	Administrador |	Edición de rutas, viajes, configuración. |
+| relative |	Familiar/Tutor |	Permisos, notificaciones, visualización de rutas. |
+| passenger |	Pasajero |	Consulta de rutas, configuración personal. |
+| teacher |	Docente |	Supervisión escolar, rutas, permisos. |
+| read |	Consulta |	Acceso limitado a vistas. |
+| common | Compartido |	Login, perfil, eventos, permisos, notificaciones. |
+
+
+
+## 🧱 Estructura de Carpetas
+
+### 🔹 src/modules
+
+Organización por perfil, cada uno con:
+
+    navigation/
+    screens/
+    components/
+    utils/
+    api/ (cuando aplica)
+
+### 🔹 src/common
+
+Contiene lógica y componentes compartidos:
+
+    components/: modales, listas, formularios, encabezados.
+    layouts/: estructuras de pantalla reutilizables.
+    api/: solicitudes comunes (schools, business, requests).
+    redux/: persistencia por tipo de usuario (school, businessUser, etc.).
+
+### 🔹 src/redux
+
+Estado global por dominio:
+
+    auth/
+    app/
+    driver/
+    store.js
+
+### 🔹 src/assets
+
+Recursos gráficos y tipográficos:
+
+    images/: íconos de buses, decoraciones, mapas.
+    fonts/: tipografía personalizada (ClanOT)
+    assets.js: registro centralizado de recursos.
+
+
+### Diagrama de uso
+
+```mermaid
+ graph TD
+    AppCore["App Core (App.tsx, index.js, config)"]
+    Redux["Redux Store (appSlice, authSlice, driverSlice)"]
+    Common["Common Module (components, layouts, api, redux)"]
+    APIs["APIs (bustracker, gpstrax, schools, business)"]
+    Assets["Assets (images, fonts, assets.js)"]
+
+    Nanny["Nanny Module"]
+    style Nanny fill:#ff0000,stroke:#333,stroke-width:2px
+    Driver["Driver Module"]
+    Coordinator["Coordinator Module"]
+    Admin["Admin Module"]
+    Relative["Relative Module"]
+    style Relative fill:#ff0000,stroke:#333,stroke-width:2px
+    Passenger["Passenger Module"]
+    Teacher["Teacher Module"]
+    style Teacher fill:#ff0000,stroke:#333,stroke-width:2px
+    Read["Read Module"]
+
+    AppCore --> Redux
+    AppCore --> Common
+    AppCore --> APIs
+    AppCore --> Assets
+
+    Common --> Nanny
+    Common --> Driver
+    Common --> Coordinator
+    Common --> Admin
+    Common --> Relative
+    Common --> Passenger
+    Common --> Teacher
+    Common --> Read 
+
+  ```
+
+<Aside>Objetos en rojo indican que actualmente ya no se encuentran en uso</Aside>
